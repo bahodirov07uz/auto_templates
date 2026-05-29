@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}{{site.site_name}} | Premium Automotive Marketplace{% endblock %}</title>
+  <link rel="icon" href="/media/sitesettings/photo_2025-11-24_19-47-18-Picsart-BackgroundRemover_2.jpg" type="image/jpeg">
+  <meta name="description" content="Explore a curated collection of premium, vintage, and luxury automobiles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: "#3b82f6",
+            zinc: {
+              50: "#f8fafc",
+              100: "#e2e8f0",
+              200: "#cbd5e1",
+              300: "#94a3b8",
+              400: "#64748b",
+              500: "#475569",
+              600: "#334155",
+              700: "#1f2937",
+              800: "#111827",
+              900: "#0f172a",
+              950: "#020617"
+            }
+          },
+          boxShadow: {
+            glow: "0 24px 80px rgba(59, 130, 246, 0.22)"
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="{% static 'css/global.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <nav id="site-nav" class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-zinc-950/55 backdrop-blur-xl transition-all duration-300">
+    <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="{% url 'car:home' %}" class="flex items-center gap-3">
+        <span class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+          <img src="{{site.logo.url}}" alt="Logo" class="h-full w-full object-cover">
+        </span>
+        <span>
+          <span class="block text-sm font-extrabold uppercase tracking-[0.28em] text-zinc-50">{{site.site_name}}</span>
+          <span class="block text-xs font-medium text-zinc-300">Auto Sales</span>
+        </span>
+      </a>
+
+      <div class="hidden items-center gap-1 md:flex">
+        <a href="{% url 'car:home' %}" class="nav-link">Home</a>
+        <a href="{% url 'car:home' %}#inventory" class="nav-link">Inventory</a>
+        <a href="{% url 'car:about' %}" class="nav-link">About</a>
+        <a href="{% url 'car:shipping' %}" class="nav-link">Shipping</a>
+        <a href="{% url 'car:finance' %}" class="nav-link">Financing</a>
+        <a href="{% url 'car:home' %}#contact" class="ml-3 inline-flex items-center gap-2 rounded-full bg-gold px-5 py-3 text-sm font-bold text-white shadow-glow transition hover:-translate-y-0.5 hover:bg-blue-400">
+          <i data-lucide="phone" class="h-4 w-4"></i>
+          Contact
+        </a>
+      </div>
+
+      <button id="mobile-menu-btn" class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-50 md:hidden" aria-label="Open menu">
+        <i data-lucide="menu" class="h-5 w-5"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-zinc-950/95 px-4 py-4 backdrop-blur-xl md:hidden">
+      <a href="{% url 'car:home' %}">Home</a>
+      <a href="{% url 'car:home' %}#inventory">Inventory</a>
+      <a href="{% url 'car:about' %}">About</a>
+      <a href="{% url 'car:shipping' %}">Shipping</a>
+      <a href="{% url 'car:finance' %}">Financing</a>
+      <a href="{% url 'car:home' %}#contact">Contact Us</a>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock content %}
+
+  <footer class="border-t border-white/10 bg-zinc-950">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <div class="mb-5 flex items-center gap-3">
+            <span class="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <img src="{{site.logo.url}}" alt="Logo" class="h-full w-full object-cover">
+            </span>
+            <div>
+              <div class="text-sm font-extrabold uppercase tracking-[0.28em] text-white">{{site.site_name}}</div>
+              <div class="text-xs text-zinc-400">Premium automotive marketplace</div>
+            </div>
+          </div>
+          <p class="max-w-md text-sm leading-7 text-zinc-400">Curated classics, collector vehicles, and premium inventory presented with transparent service from inquiry to delivery.</p>
+        </div>
+        <div class="lg:col-span-2">
+          <h4 class="footer-title">Marketplace</h4>
+          <div class="footer-links">
+            <a href="{% url 'car:home' %}#inventory">Inventory</a>
+            <a href="{% url 'car:finance' %}">Financing</a>
+            <a href="{% url 'car:shipping' %}">Shipping</a>
+          </div>
+        </div>
+        <div class="lg:col-span-2">
+          <h4 class="footer-title">Company</h4>
+          <div class="footer-links">
+            <a href="{% url 'car:about' %}">About</a>
+            <a href="{% url 'car:privacy' %}">Privacy</a>
+            <a href="{% url 'car:termsofuse' %}">Terms</a>
+          </div>
+        </div>
+        <div class="lg:col-span-3">
+          <h4 class="footer-title">Latest Arrivals</h4>
+          <p class="mb-4 text-sm text-zinc-400">Get notified when rare inventory becomes available.</p>
+          <div class="flex overflow-hidden rounded-full border border-white/10 bg-white/5">
+            <input type="email" placeholder="Email address" class="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-white outline-none placeholder:text-zinc-500">
+            <button class="flex h-12 w-12 items-center justify-center bg-gold text-white transition hover:bg-blue-400" aria-label="Subscribe">
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 text-xs text-zinc-500 md:flex-row md:items-center md:justify-between">
+        <p>© 2025 {{site.site_name}}. All rights reserved.</p>
+        <div class="flex gap-5">
+          <a href="{% url 'car:privacy' %}" class="transition hover:text-gold">Privacy Policy</a>
+          <a href="{% url 'car:termsofuse' %}" class="transition hover:text-gold">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const nav = document.getElementById('site-nav');
+    if (btn && menu) {
+      btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    }
+    window.addEventListener('scroll', () => {
+      if (!nav) return;
+      nav.classList.toggle('nav-scrolled', window.scrollY > 18);
+    });
+  </script>
+</body>
+</html>

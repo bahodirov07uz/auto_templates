@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<section id="home" class="soft-hero">
+  <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-12 pt-32 sm:px-6 lg:grid-cols-[minmax(0,1fr)_520px] lg:px-8">
+    <div class="hero-copy">
+      <p class="section-kicker">{{ site.site_name }} marketplace</p>
+      <h1>Built for drivers who compare fast.</h1>
+      <p>{{ site.site_name }} gives performance and collector inventory a sharper buying interface: bold images, readable specs, and direct specialist support.</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="#inventory" class="primary-btn">
+          Browse Inventory
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+        <a href="#contact" class="secondary-btn">Talk to a Specialist</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <video class="hero-video" autoplay muted loop playsinline>
+        <source src="{{banner.video.url}}" type="video/mp4">
+      </video>
+      <img src="{{ banner.banner.url }}" alt="Featured vehicle" class="hero-image">
+      <div class="hero-note">
+        <strong>{{ cars.count }}</strong>
+        <span>vehicles available</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="soft-section">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="section-row">
+      <div>
+        <p class="section-kicker">Shop by mood</p>
+        <h2 class="section-title mt-3">Choose your drive</h2>
+      </div>
+      <p>From driver cars to collectible machines, the layout emphasizes fast scanning and decisive comparison.</p>
+    </div>
+    <div class="category-grid">
+      <a href="#inventory" class="category-card"><i data-lucide="zap"></i><span>Performance Picks</span></a>
+      <a href="#inventory" class="category-card"><i data-lucide="gauge"></i><span>Driver Cars</span></a>
+      <a href="#inventory" class="category-card"><i data-lucide="gem"></i><span>Collector Picks</span></a>
+      <a href="#inventory" class="category-card"><i data-lucide="truck"></i><span>Delivery Ready</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="inventory" class="soft-section inventory-section">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="section-row">
+      <div>
+        <p class="section-kicker">Available inventory</p>
+        <h2 class="section-title mt-3">High-contrast vehicle cards</h2>
+      </div>
+      <p>Large photography, essential specs, transparent pricing, and quick access to each full listing.</p>
+    </div>
+
+    <div id="carGrid" class="car-grid">
+      {% for i in cars %}
+      <a href="{% url 'car:car_detail' i.id %}" class="car-item {% if forloop.counter > 6 %}hidden-item{% endif %}">
+        <article class="car-card">
+          <div class="car-image-wrap">
+            <img src="{{ i.images.first.image.url }}" alt="{{ i.title }}">
+            <div class="car-badge">{{ i.year }}</div>
+            <button class="favorite-btn" type="button" aria-label="Save vehicle"><i data-lucide="heart" class="h-4 w-4"></i></button>
+          </div>
+          <div class="car-body">
+            <div class="car-heading">
+              <div>
+                <h3>{{i.title}}</h3>
+                <p>{{i.body_style|capfirst}}</p>
+              </div>
+              <strong>${{i.price|floatformat:0|intcomma}}</strong>
+            </div>
+            <div class="spec-grid">
+              <span><i data-lucide="gauge"></i>{{i.mileage}}</span>
+              <span><i data-lucide="fuel"></i>{{i.fuel_type}}</span>
+              <span><i data-lucide="calendar"></i>{{i.year}}</span>
+              <span><i data-lucide="settings"></i>{{i.transmission}}</span>
+            </div>
+          </div>
+        </article>
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if cars|length > 6 %}
+    <div class="mt-12 text-center">
+      <button id="viewAllBtn" onclick="toggleInventory()" class="secondary-btn">
+        <span id="btnText">View All Inventory</span>
+        <span id="carCount">({{ cars|length|add:"-6" }} more)</span>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section id="services" class="soft-section">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="trust-grid">
+      <div class="trust-card"><i data-lucide="cog"></i><h3>Focused curation</h3><p>Listings are organized to make performance, price, and condition faster to compare.</p></div>
+      <div class="trust-card"><i data-lucide="shield-check"></i><h3>Quality review</h3><p>Vehicle details and imagery are presented clearly for confident decisions.</p></div>
+      <div class="trust-card"><i data-lucide="wallet"></i><h3>Financing help</h3><p>Collector vehicle financing options stay easy to find and understand.</p></div>
+      <div class="trust-card"><i data-lucide="route"></i><h3>Delivery support</h3><p>Transport coordination keeps the handoff simple from showroom to driveway.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="soft-section">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div class="about-media">
+      <img src="{{banner.banner.url}}" alt="Showroom">
+      <div class="about-float">
+        <strong>25+</strong>
+        <span>years of automotive experience</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-kicker">Why {{ site.site_name }}</p>
+      <h2 class="section-title mt-3">A premium buying flow built for decisions.</h2>
+      <p class="mt-6 text-lg leading-8 text-[#cfd3d8]">{{ site.site_name }} keeps the process direct while preserving the information serious buyers need: images, specs, pricing, contact, and delivery support.</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-3">
+        <div class="mini-stat"><strong>500+</strong><span>Vehicles sold</span></div>
+        <div class="mini-stat"><strong>100%</strong><span>Specialist support</span></div>
+        <div class="mini-stat"><strong>US</strong><span>Delivery options</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="soft-section">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div>
+      <p class="section-kicker">Contact</p>
+      <h2 class="section-title mt-3">Speak with a specialist</h2>
+      <p class="mt-5 max-w-xl text-[#cfd3d8]">Ask about condition, payment, delivery, or which car makes the most sense to compare next.</p>
+      <div class="mt-10 grid gap-5">
+        <div class="contact-row"><i data-lucide="map-pin"></i><div><h4>Visit Our Showroom</h4><p>{{banner.location|linebreaksbr}}</p></div></div>
+        <div class="contact-row"><i data-lucide="mail"></i><div><h4>Email Us</h4><p>{{ site.email }}</p></div></div>
+        <div class="contact-row"><i data-lucide="phone"></i><div><h4>Call Us</h4><p>{{ site.phone }}</p><small>{{ banner.opening_hours|linebreaksbr }}</small></div></div>
+      </div>
+    </div>
+
+    <div class="premium-card p-6 sm:p-8">
+      <h3 class="mb-6 text-2xl font-extrabold text-white">Send us a message</h3>
+      <form action="{% url 'car:contact' %}" method="post" class="grid gap-5">
+        {% csrf_token %}
+        <label><span>Full Name *</span><input type="text" name="name" required class="premium-input"></label>
+        <div class="grid gap-5 md:grid-cols-2">
+          <label><span>Email Address *</span><input type="email" name="email" required class="premium-input"></label>
+          <label><span>Phone Number</span><input type="tel" name="phone" class="premium-input"></label>
+        </div>
+        <label><span>Message</span><textarea rows="5" name="message" class="premium-input"></textarea></label>
+        <button type="submit" class="primary-btn w-full">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  lucide.createIcons();
+  let isShowingAll = false;
+  function toggleInventory() {
+    const carGrid = document.getElementById('carGrid');
+    const btnText = document.getElementById('btnText');
+    const carCount = document.getElementById('carCount');
+    if (!isShowingAll) {
+      carGrid.classList.add('show-all');
+      btnText.textContent = 'Show Less';
+      carCount.style.display = 'none';
+      isShowingAll = true;
+    } else {
+      carGrid.classList.remove('show-all');
+      btnText.textContent = 'View All Inventory';
+      carCount.style.display = 'inline';
+      isShowingAll = false;
+      document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+    }
+    lucide.createIcons();
+  }
+</script>
+{% endblock content %}

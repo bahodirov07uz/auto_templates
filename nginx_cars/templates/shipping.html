@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title|default:"Shipping & Delivery" }}{% endblock %}
+{% block content %}
+{% if page and page.code %}
+  {{ page.code|safe }}
+{% else %}
+<div class="content-shell">
+  <article class="policy-card">
+    <p class="section-kicker">Logistics</p>
+    <h1>Shipping & Delivery</h1>
+    <p>At {{site.site_name}}, we ensure your classic car is delivered with the utmost care, professionalism, and attention to detail-just as it deserves.</p>
+    <h2>1. Delivery Options</h2>
+    <ul><li><strong>White-Glove Enclosed Transport:</strong> Climate-controlled, fully insured carriers for maximum protection.</li><li><strong>Open-Air Transport:</strong> Cost-effective option for local or regional delivery.</li><li><strong>International Shipping:</strong> Door-to-door service with customs handling and documentation.</li></ul>
+    <h2>2. Delivery Timeline</h2><p>Delivery typically takes 7-14 business days after purchase confirmation, depending on destination and transport method. Remote or international locations may require additional time.</p>
+    <h2>3. Insurance & Protection</h2><p>All vehicles are fully insured during transit. We partner with premium auto transporters who specialize in classic and luxury vehicles.</p>
+    <h2>4. Delivery Process</h2><ul><li>Coordinate with you to schedule delivery.</li><li>Provide real-time tracking updates.</li><li>Ensure the vehicle is inspected upon arrival.</li><li>Assist with unloading and final handover.</li></ul>
+    <h2>5. Delivery Fees</h2><p>Fees are calculated based on distance, vehicle size, and service level. A detailed quote will be provided before shipping.</p>
+    <h2>6. Shipping Process</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-4">
+      <div class="premium-card p-5"><strong class="text-2xl text-gold">1</strong><h3 class="mt-3 font-extrabold text-white">Purchase Confirmation</h3><p class="mt-2 text-sm text-zinc-400">Once your vehicle is purchased, we initiate the shipping process.</p></div>
+      <div class="premium-card p-5"><strong class="text-2xl text-gold">2</strong><h3 class="mt-3 font-extrabold text-white">Transport Arrangement</h3><p class="mt-2 text-sm text-zinc-400">We select the best carrier and schedule pickup.</p></div>
+      <div class="premium-card p-5"><strong class="text-2xl text-gold">3</strong><h3 class="mt-3 font-extrabold text-white">Real-Time Tracking</h3><p class="mt-2 text-sm text-zinc-400">You will receive updates throughout transit.</p></div>
+      <div class="premium-card p-5"><strong class="text-2xl text-gold">4</strong><h3 class="mt-3 font-extrabold text-white">Final Delivery</h3><p class="mt-2 text-sm text-zinc-400">Professional unloading and handover at your location.</p></div>
+    </div>
+    <h2>7. Contact Us</h2><p>For shipping inquiries, contact our logistics team at <a href="mailto:{{site.email}}" class="text-gold underline">{{site.email}}</a> or call {{site.phone}}.</p>
+  </article>
+</div>
+{% endif %}
+{% endblock %}

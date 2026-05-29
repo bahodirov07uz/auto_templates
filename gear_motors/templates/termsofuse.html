@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title|default:"Terms of Use" }}{% endblock %}
+{% block content %}
+{% if page and page.code %}
+  {{ page.code|safe }}
+{% else %}
+<div class="content-shell"><article class="policy-card">
+  <p class="section-kicker">Legal</p><h1>Terms of Use</h1><p><strong>Last Updated:</strong> August 1, 2025</p>
+  <p>Welcome to {{ site.site_name }}. By accessing or using our website, you agree to comply with these Terms of Use. If you do not agree, please do not use this site.</p>
+  <h2>1. Acceptance of Terms</h2><p>These terms govern your use of our website, services, and interactions with our team. Continued use constitutes acceptance.</p>
+  <h2>2. Website Use</h2><p>You agree to use the site only for lawful purposes. You may not transmit harmful or illegal content, attempt to gain unauthorized access to systems, or use automated tools to scrape or extract data.</p>
+  <h2>3. Vehicle Listings</h2><p>All vehicle descriptions, prices, and images are for informational purposes. While we strive for accuracy, we reserve the right to correct errors. Offers are subject to availability and prior sale.</p>
+  <h2>4. Intellectual Property</h2><p>All content (text, images, logos, design) is owned by {{ site.site_name }} and protected by copyright. You may not reproduce or distribute content without permission.</p>
+  <h2>5. User Conduct</h2><p>You agree not to submit false or misleading information, harass staff or other users, or engage in fraudulent activities.</p>
+  <h2>6. Limitation of Liability</h2><p>We are not liable for any indirect, incidental, or consequential damages arising from your use of the website or purchase of vehicles.</p>
+  <h2>7. Governing Law</h2><p>These terms are governed by the laws of the State of California, USA, without regard to conflict of law principles.</p>
+  <h2>8. Changes to Terms</h2><p>We may update these terms at any time. Continued use constitutes acceptance of changes.</p>
+  <h2>9. Contact</h2><p>For questions, contact us at <a href="mailto:{{ site.email }}" class="text-gold underline">{{ site.email }}</a>.</p>
+</article></div>
+{% endif %}
+{% endblock %}

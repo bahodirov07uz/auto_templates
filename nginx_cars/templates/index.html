@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- ═══════ HERO ═══════ -->
+<section id="home" class="hero">
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="{{ banner.video.url }}" type="video/mp4">
+    </video>
+    <img src="{{ banner.banner.url }}" alt="Classic Muscle Car" class="hero-image">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="hero-content">
+    <!-- Left: text -->
+    <div class="hero-left">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Premium automotive marketplace
+      </div>
+
+      <h1 class="hero-h1">
+        Find the car<br>
+        <span class="hero-h1-accent">that feels</span><br>
+        impossible<br>to ignore.
+      </h1>
+
+      <p class="hero-p">
+        Curated classics &amp; collector-grade inventory — premium presentation and direct specialist support.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#inventory" class="primary-btn">
+          Browse Inventory
+          <i data-lucide="arrow-right" class="btn-ico"></i>
+        </a>
+        <a href="#contact" class="ghost-btn">Talk to a Specialist</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════ INVENTORY ═══════ -->
+<section id="inventory">
+  <div class="page-wrap">
+
+
+    <!-- Inventory header -->
+    <div class="inv-header">
+      <div>
+        <p class="section-kicker">Featured inventory</p>
+        <h2 class="section-title">Premium cars,<br>clearly presented</h2>
+      </div>
+      <div class="inv-meta">
+        <span class="inv-count">{{ cars.count }} vehicles</span>
+        <p>Large imagery, key specs, transparent pricing.</p>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div id="carGrid" class="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+      {% for i in cars %}
+      <a href="{% url 'car:car_detail' i.id %}" class="car-item {% if forloop.counter > 6 %}hidden-item{% endif %}">
+        <article class="car-card group">
+          <div class="car-image-wrap">
+            <img src="{{ i.images.first.image.url }}" alt="{{ i.title }}">
+            <div class="car-badge">{{ i.year }}</div>
+            <button class="favorite-btn" type="button" aria-label="Save vehicle">
+              <i data-lucide="heart" class="h-4 w-4"></i>
+            </button>
+            <div class="car-view">View Details</div>
+          </div>
+          <div class="p-5">
+            <div class="mb-5 flex items-start justify-between gap-4">
+              <div>
+                <h3>{{ i.title }}</h3>
+                <p>{{ i.body_style|capfirst }}</p>
+              </div>
+              <strong>${{ i.price|floatformat:0|intcomma }}</strong>
+            </div>
+            <div class="spec-grid">
+              <span><i data-lucide="gauge"></i>{{ i.mileage }}</span>
+              <span><i data-lucide="fuel"></i>{{ i.fuel_type }}</span>
+              <span><i data-lucide="calendar"></i>{{ i.year }}</span>
+              <span><i data-lucide="settings"></i>{{ i.transmission }}</span>
+            </div>
+          </div>
+        </article>
+      </a>
+      {% endfor %}
+    </div>
+
+    {% if cars|length > 6 %}
+    <div class="load-more">
+      <button id="viewAllBtn" onclick="toggleInventory()" class="secondary-btn">
+        <span id="btnText">View All Inventory</span>
+        <span id="carCount" class="text-blue-300">({{ cars|length|add:"-6" }} more)</span>
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ═══════ TRUST ═══════ -->
+<section id="services" class="trust-section">
+  <div class="page-wrap">
+    <div class="trust-label-row">
+      <p class="section-kicker">Why buyers choose {{site.site_name}}</p>
+      <div class="trust-line"></div>
+    </div>
+    <div class="trust-ticker">
+      <div class="trust-card">
+        <i data-lucide="trophy"></i>
+        <h3>Curated Selection</h3>
+        <p>Each listing is presented for collectors who care about condition, story, and clarity.</p>
+      </div>
+      <div class="trust-card">
+        <i data-lucide="shield-check"></i>
+        <h3>Quality Review</h3>
+        <p>Vehicle details, images, and specifications are organized to support confident decisions.</p>
+      </div>
+      <div class="trust-card">
+        <i data-lucide="wallet"></i>
+        <h3>Financing Help</h3>
+        <p>Specialist financing options keep collector vehicles approachable for qualified buyers.</p>
+      </div>
+      <div class="trust-card">
+        <i data-lucide="truck"></i>
+        <h3>Delivery Support</h3>
+        <p>Transport coordination helps move your vehicle with care from showroom to driveway.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section id="about" class="about-section">
+  <div class="page-wrap">
+    <div class="about-wrap">
+      <!-- Image -->
+      <div class="about-media">
+        <img src="{{ banner.banner.url }}" alt="Showroom">
+        <div class="about-float">
+          <strong>25+</strong>
+          <span>Years of automotive experience</span>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="about-body">
+        <p class="section-kicker">Why choose us</p>
+        <h2 class="section-title">A premium buying<br>experience for<br>serious drivers.</h2>
+        <p class="about-desc">{{site.site_name}} Auto Sales is built around careful inventory presentation, direct communication, and a marketplace layout that makes comparison simple.</p>
+
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>500+</strong><span>Vehicles sold</span></div>
+          <div class="mini-stat"><strong>100%</strong><span>Specialist support</span></div>
+          <div class="mini-stat"><strong>US</strong><span>Delivery options</span></div>
+        </div>
+
+        <a href="#contact" class="primary-btn mt-8 inline-flex">
+          Get in Touch
+          <i data-lucide="arrow-right" class="btn-ico"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA BANNER ═══════ -->
+<section class="cta-section">
+  <div class="page-wrap">
+    <div class="premium-card cta-block">
+      <div>
+        <p class="section-kicker">Dealer confidence</p>
+        <h2 class="mt-3 text-3xl font-extrabold text-white md:text-5xl">
+          Ready to talk<br>through a vehicle?
+        </h2>
+        <p class="mt-4 max-w-2xl text-zinc-300">
+          Ask about condition, shipping, financing, documentation, or the best next car to compare.
+        </p>
+      </div>
+      <a href="#contact" class="primary-btn">Start Inquiry</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CONTACT ═══════ -->
+<section id="contact" class="contact-section">
+  <div class="page-wrap">
+    <div class="contact-wrap">
+      <!-- Info -->
+      <div class="contact-info">
+        <p class="section-kicker">Contact</p>
+        <h2 class="section-title">Speak with<br>our specialists</h2>
+        <p class="contact-desc">Ready to experience classic? Our team is here to help you find your perfect vehicle or answer any questions.</p>
+
+        <div class="contact-rows">
+          <div class="contact-row">
+            <i data-lucide="map-pin"></i>
+            <div><h4>Visit Our Showroom</h4><p>{{ banner.location|linebreaksbr }}</p></div>
+          </div>
+          <div class="contact-row">
+            <i data-lucide="mail"></i>
+            <div><h4>Email Us</h4><p>{{ site.email }}</p></div>
+          </div>
+          <div class="contact-row">
+            <i data-lucide="phone"></i>
+            <div><h4>Call Us</h4><p>{{ site.phone }}</p><small>{{ banner.opening_hours|linebreaksbr }}</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="premium-card contact-form-card">
+        <h3 class="form-heading">Send us a message</h3>
+        <form action="{% url 'car:contact' %}" method="post" class="contact-form">
+          {% csrf_token %}
+          <label>
+            <span>Full Name *</span>
+            <input type="text" name="name" required class="premium-input" placeholder="John Smith">
+          </label>
+          <div class="form-2col">
+            <label>
+              <span>Email Address *</span>
+              <input type="email" name="email" required class="premium-input" placeholder="you@example.com">
+            </label>
+            <label>
+              <span>Phone Number</span>
+              <input type="tel" name="phone" class="premium-input" placeholder="+1 000 000 0000">
+            </label>
+          </div>
+          <label>
+            <span>Message</span>
+            <textarea rows="5" name="message" class="premium-input" placeholder="Tell us what you're looking for…"></textarea>
+          </label>
+          <button type="submit" class="primary-btn w-full">
+            Send Message
+            <i data-lucide="send" class="btn-ico"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  lucide.createIcons();
+  let isShowingAll = false;
+  function toggleInventory() {
+    const carGrid = document.getElementById('carGrid');
+    const btnText = document.getElementById('btnText');
+    const carCount = document.getElementById('carCount');
+    if (!isShowingAll) {
+      carGrid.classList.add('show-all');
+      btnText.textContent = 'Show Less';
+      carCount.style.display = 'none';
+      isShowingAll = true;
+    } else {
+      carGrid.classList.remove('show-all');
+      btnText.textContent = 'View All Inventory';
+      carCount.style.display = 'inline';
+      isShowingAll = false;
+      document.getElementById('inventory').scrollIntoView({ behavior: 'smooth' });
+    }
+    lucide.createIcons();
+  }
+</script>
+{% endblock content %}

@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% load static %}
+{% block title %}{{ car.year }} {{ car.title }} | {{ site.site_name }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'css/vehicle.css' %}">{% endblock %}
+
+{% block content %}
+<section class="vehicle-hero">
+  <div class="mx-auto max-w-7xl px-4 pt-32 sm:px-6 lg:px-8">
+    <div class="mb-6 flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+      <a href="{% url 'car:home' %}" class="hover:text-gold">Home</a>
+      <span>/</span>
+      <a href="{% url 'car:home' %}#inventory" class="hover:text-gold">Inventory</a>
+      <span>/</span>
+      <span class="text-white">{{car.year}} {{car.title}}</span>
+    </div>
+    <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div>
+        <div class="mb-4 inline-flex rounded-full border border-[#7aa99b]/30 bg-[#7aa99b]/10 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.22em] text-[#4f7f71]">{{car.brand.name}}</div>
+        <h1 class="max-w-4xl text-4xl font-extrabold leading-none text-white sm:text-6xl">{{car.title}}</h1>
+        <div class="mt-5 flex flex-wrap gap-4 text-zinc-300">
+          <span><i data-lucide="gauge" class="mr-1 inline h-4 w-4 text-gold"></i>{{car.mileage}} Miles</span>
+          <span><i data-lucide="map-pin" class="mr-1 inline h-4 w-4 text-gold"></i>{{car.location}}</span>
+        </div>
+      </div>
+      <div class="premium-card price-panel">
+        <span>Asking price</span>
+        <strong>${{car.price|floatformat:0|intcomma}}</strong>
+        <p>Financing available</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_390px]">
+    <div class="space-y-8">
+      <section class="premium-card gallery-card">
+        <div class="main-gallery">
+          <img id="main-image" src="{{car.images.first.image.url}}" alt="{{ car.title }}">
+        </div>
+        <div class="thumbnail-grid" id="thumbnail-container">
+          {% for i in images %}
+          <button type="button" class="thumbnail {% if forloop.first %}active{% endif %}" onclick="changeMainImage('{{ i.image.url }}')" data-image="{{ i.image.url }}">
+            <img src="{{ i.image.url }}" alt="Gallery image {{ forloop.counter }}">
+          </button>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="premium-card detail-section">
+        <div class="section-head">
+          <p class="section-kicker">Description</p>
+          <h2>Vehicle overview</h2>
+        </div>
+        <p id="car-description">{{ car.description | linebreaksbr }}</p>
+        <button id="read-more-btn" class="secondary-btn mt-6">Read More</button>
+      </section>
+
+      <section class="premium-card detail-section">
+        <div class="section-head">
+          <p class="section-kicker">Highlights</p>
+          <h2>Key features</h2>
+        </div>
+        <div class="feature-grid">
+          {% for i in car.features.all%}
+          <div class="feature-item">
+            <i data-lucide="check-circle" class="h-5 w-5 text-gold"></i>
+            <span>{{i.description}}</span>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="space-y-6 lg:sticky lg:top-28 lg:self-start">
+      <section class="premium-card specs-card">
+        <h3>Specifications</h3>
+        <div class="spec-list">
+          <div><span>Year</span><strong>{{car.year}}</strong></div>
+          <div><span>Mileage</span><strong>{{car.mileage}}</strong></div>
+          <div><span>Engine</span><strong>{{car.engine}}</strong></div>
+          <div><span>Transmission</span><strong>{{car.transmission}}</strong></div>
+          <div><span>Body Style</span><strong>{{car.body_style}}</strong></div>
+          <div><span>Ext Color</span><strong>{{car.exterior_color}}</strong></div>
+          <div><span>Int Color</span><strong>{{car.interior_color}}</strong></div>
+          <div><span>VIN</span><strong>{{car.vin}}</strong></div>
+        </div>
+      </section>
+
+      <section class="premium-card contact-card" x-data="{ open: false }">
+        <h3>Interested in this vehicle?</h3>
+        <p>Send a quick inquiry and the sales team will follow up with next steps.</p>
+        <button type="button" @click="open = true" class="primary-btn w-full">Contact Dealer</button>
+
+        <div x-show="open" class="modal-backdrop" x-transition.opacity style="display: none;"></div>
+        <div x-show="open" class="modal-shell" x-transition style="display: none;">
+          <div class="premium-card modal-card">
+            <button @click="open = false" class="modal-close" type="button">&times;</button>
+            <h3>Quick Inquiry</h3>
+            <form id="contactForm" action="{% url 'car:contact_for_car' car.id %}" method="post" class="grid gap-4">
+              {% csrf_token %}
+              <input type="text" name="name" placeholder="Full Name" class="premium-input" required/>
+              <input type="email" name="email" placeholder="Email Address" class="premium-input" required/>
+              <input type="tel" name="phone" placeholder="Phone Number" class="premium-input" />
+              <textarea name="message" rows="4" placeholder="I'm interested..." class="premium-input"></textarea>
+              <button type="submit" class="primary-btn w-full">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="premium-card finance-card">
+        <i data-lucide="badge-dollar-sign"></i>
+        <div>
+          <h3>Payment planning</h3>
+          <p>Explore collector-vehicle financing options before you inquire.</p>
+          <a href="{% url 'car:finance' %}" class="secondary-btn mt-4 w-full">View Financing</a>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+<script>
+  function changeMainImage(imageUrl) {
+    const mainImage = document.getElementById('main-image');
+    mainImage.style.opacity = '0';
+    setTimeout(() => {
+      mainImage.src = imageUrl;
+      mainImage.style.opacity = '1';
+    }, 150);
+    document.querySelectorAll('.thumbnail').forEach(thumb => {
+      thumb.classList.toggle('active', thumb.getAttribute('data-image') === imageUrl);
+    });
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    const description = document.getElementById('car-description');
+    const btn = document.getElementById('read-more-btn');
+    const maxLength = 420;
+    const fullText = description.innerHTML;
+    if (fullText.length > maxLength) {
+      const shortText = fullText.slice(0, maxLength) + '...';
+      let isExpanded = false;
+      description.innerHTML = shortText;
+      btn.addEventListener('click', () => {
+        description.innerHTML = isExpanded ? shortText : fullText;
+        btn.textContent = isExpanded ? 'Read More' : 'Read Less';
+        isExpanded = !isExpanded;
+      });
+    } else {
+      btn.style.display = 'none';
+    }
+    lucide.createIcons();
+  });
+</script>
+{% endblock content %}
